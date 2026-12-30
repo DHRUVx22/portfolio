@@ -57,4 +57,4 @@ Tests include a build with strict TypeScript checks, a deployment file audit, na
 
 Import the project into Vercel as a static site using Node.js 24. The included vercel.json selects the build command and dist output. Keep private review files out of uploads. A static host can also serve the contents of dist directly.
 
-Once the domain is registered, add dhruvpunj.me to the Vercel project, follow the DNS records shown in the dashboard and verify HTTPS. Redirect www to the apex domain. Update profile.domain before building if using another domain.
+The site is live at [dhruvpunj.vercel.app](https://dhruvpunj.vercel.app). To use another address, update `profile.domain` in `src/content.ts` and the address in `assets/social.png` before building.

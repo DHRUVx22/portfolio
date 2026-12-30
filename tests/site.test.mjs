@@ -226,7 +226,7 @@ test("refresh starts at the top without overriding incoming section links", () =
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   for (const type of ["reload", "navigate", "back_forward"]) {
     for (const hash of ["", "#sport"]) {
-      let url = "https://dhruvpunj.me/?preview=1" + hash;
+      let url = "https://dhruvpunj.vercel.app/?preview=1" + hash;
       let top = 3000;
       const history = {
         scrollRestoration: "auto",
@@ -245,7 +245,7 @@ test("refresh starts at the top without overriding incoming section links", () =
       assert.equal(history.scrollRestoration, reload ? "manual" : "auto");
       show?.();
       assert.equal(top, reload ? 0 : 3000);
-      assert.equal(url, "https://dhruvpunj.me/?preview=1" + (reload ? "" : hash));
+      assert.equal(url, "https://dhruvpunj.vercel.app/?preview=1" + (reload ? "" : hash));
       assert.equal(history.scrollRestoration, "auto");
     }
   }
