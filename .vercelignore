@@ -1,0 +1,6 @@
+design/
+*.pdf
+!assets/*.pdf
+node_modules/
+dist/
+Preview.html

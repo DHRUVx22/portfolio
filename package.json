@@ -1,0 +1,21 @@
+{
+  "name": "dhruv-punj-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node src/build.ts",
+    "lint": "eslint src tests",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "dev": "npm run build && node src/serve.ts",
+    "preview": "node src/build.ts --preview"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.71.1"
+  }
+}

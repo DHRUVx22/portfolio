@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+.DS_Store
+.env*
+design/
+Portfolio-direction*.pdf
+Preview.html
