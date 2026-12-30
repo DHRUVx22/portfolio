@@ -1,6 +1,6 @@
 export const profile = {
   name: "Dhruv Punj",
-  domain: "https://dhruvpunj.me",
+  domain: "https://dhruvpunj.vercel.app",
   email: "22dhruvpunj@gmail.com",
   github: "https://github.com/DHRUVx22",
   linkedin: "https://www.linkedin.com/in/dhruv-punj-0b6893249/",
