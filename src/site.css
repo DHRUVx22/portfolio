@@ -420,6 +420,8 @@ article + article {
 .project a {
   display: inline;
   min-height: 0;
+  /* Extends the tap area without moving the text. */
+  padding-block: 10px;
 }
 .project svg {
   vertical-align: baseline;
@@ -601,6 +603,9 @@ small {
     min-width: 44px;
     justify-content: center;
   }
+  .logo {
+    min-width: 44px;
+  }
   .logo svg {
     width: 34px;
   }
@@ -617,6 +622,13 @@ small {
   .rail a {
     min-height: 24px;
     height: 24px;
+  }
+}
+@media (forced-colors: active) {
+  .rail a[aria-current]::before {
+    background: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

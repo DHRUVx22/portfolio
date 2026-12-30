@@ -25,7 +25,7 @@ For a server-free preview, open `dist/index.html` after building. `npm run previ
 
 ## CV and photography
 
-Replace `assets/portrait.webp` with a metadata-free portrait to change the circular image beside the name. Update its dimensions in `src/build.ts` if needed.
+Replace `assets/portrait.webp` with a metadata-free portrait to change the circular image beside the name. Export a 480 px wide copy as `assets/portrait-480.webp` for phones. Update the dimensions in `src/build.ts` if needed.
 
 Copy only the approved, public PDF into `assets/`. Set the cv field of media in `src/content.ts` to its filename. To add a Beyond Work photograph, export an approved copy without location data, optimise it as WebP or AVIF, then give its filename, alt text and actual pixel dimensions. Omit either field to hide that element.
 

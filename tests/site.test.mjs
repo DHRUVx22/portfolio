@@ -13,13 +13,14 @@ test("deployment contains only approved assets and valid anchor links", () => {
   const files = readdirSync("dist");
   assert.deepEqual(
     files.sort(),
-    ["index.html", "robots.txt", "social.png", "portrait.webp", media.cv, media.photo?.file]
+    ["index.html", "robots.txt", "social.png", "portrait.webp", "portrait-480.webp", media.cv, media.photo?.file]
       .filter(Boolean)
       .sort()
   );
   assert.doesNotMatch(html, /CV-draft|\/Users\/|design\/|\.docx|\.pages/);
   assert.equal(html.includes("View CV"), !!media.cv);
   assert.ok(html.includes('class="portrait" src="portrait.webp"'));
+  assert.ok(html.includes('srcset="portrait-480.webp 480w, portrait.webp 910w"'));
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length);
   for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g))

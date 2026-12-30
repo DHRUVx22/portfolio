@@ -86,6 +86,9 @@ const rail = sections
   )
   .join("");
 const photo = media.photo;
+// Matches the rendered .portrait widths in site.css.
+const portraitSizes =
+  "(min-width: 901px) min(25vw, 326px), (min-width: 741px) 119px, min(21.3vw, 148px)";
 function page(cv?: string, prefix = "") {
   return `<!doctype html>
 <html lang="en-IE">
@@ -140,7 +143,7 @@ ${
 <section class="hero" id="intro">
 <div class="identity">
 <h1><span class="script">Hey, I’m</span>${esc(p.name)}</h1>
-<img class="portrait" src="${prefix}portrait.webp" width="910" height="894" alt="" fetchpriority="high">
+<img class="portrait" src="${prefix}portrait.webp" srcset="${prefix}portrait-480.webp 480w, ${prefix}portrait.webp 910w" sizes="${portraitSizes}" width="910" height="894" alt="" fetchpriority="high">
 </div>
 <div class="intro-copy">
 <p class="lead">${esc(p.intro)}</p>
@@ -229,6 +232,7 @@ if (media.cv) asset(media.cv);
 if (photo) asset(photo.file);
 asset("social.png");
 asset("portrait.webp");
+asset("portrait-480.webp");
 writeFileSync("dist/index.html", page(media.cv));
 writeFileSync("dist/robots.txt", "User-agent: *\nAllow: /\n");
 // The draft is available in the private review file only.

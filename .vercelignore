@@ -4,3 +4,4 @@ design/
 node_modules/
 dist/
 Preview.html
+.env*
